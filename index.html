@@ -343,7 +343,7 @@ footer li,footer small{border-top-color:color-mix(in srgb,var(--hero-ink) 18%,tr
     </div>
     <div class="tools2">
       <input id="q" type="search" placeholder="Search by title, journal or co-author" aria-label="Search publications">
-      <label>Order by <select id="sort" aria-label="Order publications"><option value="grade">Journal grade</option><option value="year">Year</option></select></label>
+      <label>Order by <select id="sort" aria-label="Order publications"><option value="if" selected>Impact factor</option><option value="grade">Journal grade</option><option value="year">Year</option></select></label>
     </div>
     <p id="count" aria-live="polite"></p>
     <div id="groups"></div>
@@ -520,7 +520,14 @@ function draw(){
     (filter==="all"||(filter==="fa"?p.r==="First author":filter==="acc"?p.acc:p.t===filter))
     &&(!s||p.txt.includes(s)));
   let groups;
-  if(mode==="year"){
+  if(mode==="if"){
+    const RANK={"3":0,"2":1,"1":2,"o":3};
+    const byIF=(a,b)=>b.ifv-a.ifv||RANK[a.t]-RANK[b.t]||b.y-a.y;
+    const BANDS=[["Impact factor 10 and above",p=>p.ifv>=10],["Impact factor 5 to 9.9",p=>p.ifv>=5&&p.ifv<10],
+      ["Impact factor 3 to 4.9",p=>p.ifv>=3&&p.ifv<5],["Impact factor below 3",p=>p.ifv>0&&p.ifv<3],["Impact factor not listed",p=>!p.ifv]];
+    const sorted=[...hits].sort(byIF);
+    groups=BANDS.map(([l,f])=>[l,sorted.filter(f),"petrol"]).filter(g=>g[1].length);
+  }else if(mode==="year"){
     const byYear=(a,b)=>b.y-a.y||b.ifv-a.ifv;
     const acc=hits.filter(p=>p.acc);
     const pub=hits.filter(p=>!p.acc).sort(byYear);
