@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d2f3b">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2e3133">
 <title>Muhammad Usman Shehzad | Innovation, Strategy and Corporate Sustainability</title>
 <meta name="description" content="Dr Muhammad Usman Shehzad, Postdoctoral Researcher at North China University of Water Resources and Electric Power. Research on green entrepreneurship and innovation, corporate sustainability, digital transformation and AI, with configurational and text-analysis methods.">
 <meta property="og:title" content="Muhammad Usman Shehzad">
@@ -199,6 +199,41 @@ footer li{padding:9px 0;border-top:1px solid rgba(255,255,255,.16);font-size:17p
 footer li span{color:#9fb8be;font-size:15px;margin-left:8px}
 footer small{grid-column:1/-1;display:block;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);color:#a6bcc2;font-size:14px;line-height:1.6}
 @media(max-width:880px){footer .container{grid-template-columns:minmax(0,1fr)}}
+/* ===== Aluminum theme ===== */
+.top{background:var(--nav-bg);border-bottom-color:var(--rule)}
+.top .name{color:var(--hero-ink)} .top nav a{color:var(--hero-mute)}
+.top nav a:hover,.top nav a.on{color:var(--hero-ink);border-bottom-color:var(--hero-accent)}
+.hero{background:var(--hero-bg)}
+.hero h1{color:var(--hero-ink)} .hero h1 span{color:var(--hero-accent)}
+.hero .post{color:var(--hero-mute);border-top-color:var(--hero-accent)} .hero .post strong,.hero .lead{color:var(--hero-ink)}
+.btn{color:var(--hero-ink);border-color:color-mix(in srgb,var(--hero-ink) 40%,transparent);background:transparent}
+.btn:hover{border-color:var(--hero-accent);color:var(--hero-accent);background:transparent}
+.btn.primary{background:var(--hero-ink);border-color:var(--hero-ink);color:var(--hero-on)}
+.btn.primary:hover{background:var(--hero-accent);border-color:var(--hero-accent);color:var(--hero-on)}
+.ledger{border-top-color:var(--rule);box-shadow:0 20px 50px -24px rgba(0,0,0,.45)}
+.sec h2::after,footer h2::after{background:var(--rule)}
+.strand{border-top-color:var(--rule)} .tally div{border-left-color:var(--rule)} .group>h3{border-left-color:var(--rule)}
+.rows li{border-left-color:var(--rule)} .pipeline>h3{border-left-color:var(--rule)}
+.hon::before{background:linear-gradient(var(--rule),color-mix(in srgb,var(--rule) 25%,transparent))}
+.hon li::after{border-color:var(--rule)} .hon li.key::after{background:var(--rule);box-shadow:0 0 0 5px color-mix(in srgb,var(--rule) 25%,transparent)}
+.hon li.key .card{border-color:var(--rule);background:linear-gradient(120deg,color-mix(in srgb,var(--rule) 16%,var(--surface)) 0%,var(--surface) 65%)}
+.hon li.key .kind{color:var(--gold);border-color:var(--rule)}
+.tl .yr::before{background:var(--rule)}
+.tag.g3{background:var(--g3);border-color:var(--g3);color:var(--g3-on)}
+.tag.g2{background:var(--g2);border-color:var(--g2);color:var(--g2-on)}
+.tag.g1{background:transparent;border-color:var(--g1);color:var(--g1)}
+footer{background:var(--hero-bg);color:var(--hero-mute);border-top-color:var(--rule)}
+footer h2,footer a{color:var(--hero-ink)} footer a:hover,footer .mail a{color:var(--hero-accent)}
+footer address,footer li span,footer small{color:var(--hero-mute)}
+footer li,footer small{border-top-color:color-mix(in srgb,var(--hero-ink) 18%,transparent)}
+:root{color-scheme:light;
+ --bg:#f5f6f6; --bg2:#e9eaea; --surface:#ffffff; --line:#c3c5c5;
+ --ink:#1f2224; --mute:#4c5052; --on:#ffffff;
+ --gold:#3e4244; --teal:#3e4244; --steel:#5d6163; --silver:#5d6163; --rule:#848789;
+ --g3:#2e3133; --g3-on:#ffffff; --g2:#6a6d6f; --g2-on:#ffffff; --g1:#4c5052;
+ --nav-bg:#2e3133; --hero-bg:linear-gradient(135deg,#2e3133 0%,#4b4e50 55%,#848789 100%);
+ --hero-ink:#ffffff; --hero-mute:#c3c5c5; --hero-accent:#c3c5c5; --hero-on:#2e3133; --deep:#2e3133}
+.strand h3,.group>h3,.tl b,.hon .yr,.tl .yr,.tally b{color:var(--ink)}
 </style>
 </head>
 <body>
