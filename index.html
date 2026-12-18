@@ -523,10 +523,7 @@ function draw(){
   if(mode==="if"){
     const RANK={"3":0,"2":1,"1":2,"o":3};
     const byIF=(a,b)=>b.ifv-a.ifv||RANK[a.t]-RANK[b.t]||b.y-a.y;
-    const BANDS=[["Impact factor 10 and above",p=>p.ifv>=10],["Impact factor 5 to 9.9",p=>p.ifv>=5&&p.ifv<10],
-      ["Impact factor 3 to 4.9",p=>p.ifv>=3&&p.ifv<5],["Impact factor below 3",p=>p.ifv>0&&p.ifv<3],["Impact factor not listed",p=>!p.ifv]];
-    const sorted=[...hits].sort(byIF);
-    groups=BANDS.map(([l,f])=>[l,sorted.filter(f),"petrol"]).filter(g=>g[1].length);
+    groups=hits.length?[[null,[...hits].sort(byIF),"petrol"]]:[];
   }else if(mode==="year"){
     const byYear=(a,b)=>b.y-a.y||b.ifv-a.ifv;
     const acc=hits.filter(p=>p.acc);
@@ -542,7 +539,7 @@ function draw(){
   }
   let n=0;
   $("groups").innerHTML=groups.map(([label,items,c])=>
-    `<div class="group c-${c}"><h3>${label}<small>${items.length} ${items.length===1?"article":"articles"}</small></h3><ol class="pl">${
+    `<div class="group c-${c}">${label?`<h3>${label}<small>${items.length} ${items.length===1?"article":"articles"}</small></h3>`:""}<ol class="pl">${
       items.map(p=>`<li><span class="n">${++n}</span><div><div class="cit">${p.c}</div>${meta(p)}</div></li>`).join("")
     }</ol></div>`).join("");
   $("count").textContent=hits.length===ALL.length
